@@ -1,0 +1,25 @@
+name: short_lived_approval_readiness
+title: Short-Lived Approval Readiness
+description: Confirm the user holds the phone ready before triggering an approval card, login card or QR code that expires in minutes, trigger one at a time, and follow up once instead of repeating the trigger or the reminder.
+category: Personal planning
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-b926c1d7-9ed5-ca2b-773c-f9973ce24a03
+  - assistant-msg-958cb0c7-dcbd-6ff3-7d82-30e160b90e04
+  - assistant-msg-58ff1782-4e5f-596b-b311-e77fd2474c02
+  - assistant-msg-4fa4b0d0-aeec-5e8b-8091-f77b41ad3269
+  - assistant-msg-097150d9-801f-5a16-be2e-317c810206cc
+  - assistant-msg-d8a81fb6-8ec2-51e5-bee5-4dad9d83edba
+  - 2728f541-f440-4c7a-8c04-ae131fa510d1
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the 14 day window no approval or login card is triggered twice in a row without the user confirming they hold the phone ready, no two expiring cards for different platforms are triggered in parallel, and no waiting card gets more than one reminder before the user answers or the agreed retry time arrives.
+    window_days: 14
+  needs_review: false
+  rationale: On 2026-12-21 an episode upload to Facebook and Instagram failed twice because the approval cards expired while the user was not holding the phone, and only after the second expiry was he asked to confirm readiness and the uploads done one platform at a time, which then worked. The same evening a login card for a campaign submit was reminded about three times over about two hours while the deadline was still days away. Earlier that day a reconnect QR code expired before its image could even be sent and the next one was missed. Skill search found no skill covering expiring approval cards, and the WalletConnect reconnect skill covers QR scans for wallet sessions only, not upload or login cards. This skill requires confirming readiness before triggering, preparing everything else first, triggering one expiring action at a time, stopping after the first expiry to ask again, and reminding once before parking the card.
+  review_after: '2027-01-05T21:28:00.000000+00:00'
+  reviewed_at: '2026-12-21T21:28:00.000000+00:00'
+  run_id: sirun_skill_improvement_20261222

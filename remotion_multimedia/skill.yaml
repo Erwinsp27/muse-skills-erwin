@@ -1,0 +1,5 @@
+name: remotion_multimedia
+title: "Remotion Multimedia"
+description: "Measure video, audio and image duration/dimensions in Remotion projects; use when timing dialogue, audio and scenes for an episode."
+category: Creation
+include_in_prompt: false

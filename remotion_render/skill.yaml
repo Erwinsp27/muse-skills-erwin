@@ -1,0 +1,5 @@
+name: remotion_render
+title: "Remotion Render"
+description: "Render Remotion compositions and stills correctly from the CLI; use when rendering a drama episode, cover still or frame checks."
+category: Creation
+include_in_prompt: false

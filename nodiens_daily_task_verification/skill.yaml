@@ -1,0 +1,23 @@
+name: nodiens_daily_task_verification
+title: Verify each Nodiens daily task by its own checkmark
+description: Verify a Nodiens daily check by each task's own checkmark and announce any Google sign-in prompt before it appears, so a points total never stands in for a finished task.
+category: Personal planning
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - 17d5fb22-71f1-4fd0-9ae2-369293886568
+  - c1b93ebc-6da0-4702-9de7-fab39aff061e
+  - b9195a48-40c0-402b-8873-a6cace3221af
+  - 4567a9eb-a490-4257-a111-a841bdc5c178
+  - chunk_handoff findings_markdown Nodiens 2026-12-08
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the 14 day window no login failure is reported as a two-step prompt, no run retries blindly after a verification block, every takeover login is verified as stuck in the working window before tasks run, and every feed retry uses a different route with at most three attempts.
+    window_days: 14
+  needs_review: false
+  rationale: On 8 Dec the Nodiens scheduled run failed at Google login with invalid_request and no saved login, with no two-step prompt at all, a manual retry hit a Cloudflare block, a takeover login did not stick in the working window at first, and the social feed needed a third attempt by a different route. The existing skill covers two-step blindness and poll clicks but none of these four modes, and its retry once rule conflicts with the successful third attempt. This update adds only the failure mode naming, the block stop rule, the takeover stickiness check and the different-route retry rule.
+  review_after: 2026-12-22T09:18:26.676663+00:00
+  reviewed_at: 2026-12-08T09:18:26.676663+00:00
+  run_id: sirun_abeacce3ae634d6c81538aa845355db2

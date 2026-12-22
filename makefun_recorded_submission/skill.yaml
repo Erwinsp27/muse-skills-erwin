@@ -1,0 +1,20 @@
+name: makefun_recorded_submission
+title: Make.fun Recorded Submission
+description: Submit a make.fun bounty entry from a recorded coding session so the transcript, repo and server checks pass on the first try.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - 01a200a6
+  - 01a20178
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: No first submit in the 14 day window is rejected for repo_readme or repo_about, down from 2 such first-submit rejections on 2026-11-22.
+    window_days: 14
+  needs_review: false
+  rationale: 'On 2026-11-22 two make.fun first submits were rejected for repo metadata alone: news-image-20261121 submission 01a200a6 was rejected for repo_readme because the README lacked the required badges, and tiny-stack-vm-01 submission 01a20178 was rejected for repo_about because the repo About lacked the bounty website and topics. Both passed all checks after a metadata fix and a resubmit of the same bundle, so each rejection wasted a quota-counted attempt. A read of the current makefun_recorded_submission SKILL.md confirms it has no README badge or repo About check before submit; its existing rules cover competition existence, recorded rewrites and thinking_reproduces, which is a distinct mechanism from these metadata rejections. Adding a pre-submit metadata check addresses the exact failure without changing the recorded-rewrite rules.'
+  review_after: 2026-12-06T09:13:10.292820+00:00
+  reviewed_at: 2026-11-22T09:13:10.292820+00:00
+  run_id: sirun_ebb75e8b925c42238e8014e0d7a9270a

@@ -1,0 +1,20 @@
+name: dialectica_expert_preflight
+title: Dialectica Expert Preflight
+description: Check the answering provider login before taking Dialectica Expert jobs, so a dead provider never consumes a daily slot or triggers suspensions.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - 5e99d279
+  - 8231ae58-ba0c-4219-9977-029e69831093
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: No Dialectica serve job is taken or submitted while the codex login is missing, and no repeat sequence of 900 second timeouts with REL-005 suspensions occurs in the 14 day window when Dialectica work runs.
+    window_days: 14
+  needs_review: false
+  rationale: On 2026-11-19 the approved EV question failed after a 15 minute provider timeout with 0 submitted and 1 of 5 daily slots used, then 3 more serve jobs timed out at 900 seconds and the account was suspended 4 times with REL-005 and RAR minus 4. The root cause found at 16:00 WIB was that codex had no login at all, with no auth file and no API key, returning 401 Unauthorized. Skill and connector searches found no Dialectica or codex skill or connector, so the preflight check that would have stopped the work before any job was taken is not codified anywhere. The new skill requires verifying the provider login before taking serve jobs, keeping serve off on a failed check, counting a failed generate against the daily cap, tapping approval cards fast, and stopping on timeouts and suspensions.
+  review_after: 2026-12-03T09:26:32.676423+00:00
+  reviewed_at: 2026-11-19T09:26:32.676423+00:00
+  run_id: sirun_888c772e492e4295810497ba04a33025

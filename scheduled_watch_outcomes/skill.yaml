@@ -1,0 +1,27 @@
+name: scheduled_watch_outcomes
+title: Scheduled Watch Outcomes
+description: Classify each scheduled cron watch run as event found, checked with no event, or unknown when the source is unreachable, gone, or the account or wallet is logged out and monitoring is blind, so a blocked check is never reported as absence and never left as an unfinished run.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - 55178fdc-6ef6-4a54-a9fd-fada70e5d6c6
+  - 2a197157-08c5-4254-bf04-e449356dc0b4
+  - d1c38850-6fed-41b2-ab64-1f05795cdbb3
+  - 3242d08e-e301-4d83-b64e-f92937bb740e
+  - 604fd272-460f-47c3-9ed8-c397ec95b81d
+  - 258d6a3f-cbbe-4053-a6a8-962990fd38e4
+  - cron-delivery:nonce-misprice-watch:693e51a9-d64a-4862-9142-df34272365d8
+  - cron nonce-misprice-watch failed runs 2026-12-12 to 2026-12-14
+  - cron nonce-misprice-watch and agent-wallet-token-incoming-watch handoffs 2026-12-14 to 2026-12-15, 42 and 34 runs with no completed outcome line
+  measurement:
+    proxy_metric_id: cron_failure_rate
+    success_criterion: Failed runs for nonce-misprice-watch and agent-wallet-token-incoming-watch fall below 10 percent over the window, down from nonce failing on every 30 minute run through 2026-12-15, every unknown worker summary ends with the exact completed outcome line, no run claims absence when the source was unreachable or the account logged out, and the disappeared source is escalated once as a user choice instead of repeated silently.
+    window_days: 14
+  needs_review: false
+  rationale: nonce-misprice-watch failed every 30 minutes from 2026-12-12 with NXDOMAIN and DEPLOYMENT_NOT_FOUND against a 2026-10-29 baseline, and through 2026-12-15 it still failed on every run while agent-wallet-token-incoming-watch failed on logged out runs, even though the worker summaries classified unknown correctly, stayed silent to the user and kept the baseline. None of the 76 handoffs in the 2026-12-14 to 2026-12-15 window carried a completed outcome line, and the summaries opened or closed with failure phrasing, which the runtime records as work not finished. Both job bodies say stay silent when nothing changed, so the skill separates the run record from the user message. It classifies each run as event found, checked with no event, or unknown including logged out blind monitoring, ends an unknown summary with one exact completed outcome line, limits user notification to transitions, and escalates a disappeared source once as a user choice.
+  review_after: 2026-12-28T21:18:00.000000+00:00
+  reviewed_at: 2026-12-14T21:18:00.000000+00:00
+  run_id: sirun_skill_improvement_20261215

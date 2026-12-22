@@ -1,0 +1,61 @@
+name: video_character_consistency
+title: Video Character, Voice, Staging and Layout Consistency
+description: Keep character face and outfit, exact series and dialogue voices, tempo, moving mouths, expressions, multi-shot structure, staged action, camera direction, subtitle timing, cover and layout consistent and verified before delivering a generated or code-drawn animated drama episode.
+category: Creation
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - 9ad1538d-0b61-4528-91c2-6e0bd8d04812
+  - 95bdcb19-7af8-48de-841e-47d0acf1fabf
+  - video_character_consistency revision 4c5a255858c01df7eee592c6b166ae5cbefa6cf31beb7f40874867138db73539
+  - assistant-msg-01a2832a-5a4a-76fc-aaf4-52779b092930
+  - assistant-msg-caecc01f-ae38-4a08-808b-03527168b500
+  - 7ea4437d-3301-41c5-b03a-d42b56d4d715
+  - assistant-msg-174452aa-7a97-d3fe-d393-b0496a805a0f
+  - 0ec7555c-2757-4d64-a735-4a2757510cdc
+  - 8af5bf74-9641-4017-abf2-6ae16f434186
+  - ee7a3666-4e0b-47d4-8633-743e3ca03f5a
+  - 083ce513-1bac-4e66-8091-5873b82ab087
+  - 30e4947e-7f12-432e-8f47-bd11623075eb
+  - 71aa93f9-ce34-4763-90b2-19c87e546a29
+  - assistant-msg-01a2886e-0056-7b59-8e0b-7a07c4edfec9
+  - a0d1d40d-6b15-4faa-aa22-d5d1f9a7d533
+  - 9d647338-92f4-4440-87d5-1bdccc0191df
+  - 1cd96a7c-5e18-46ed-9d88-5dab70d451f6
+  - a985450f-a362-44d4-b765-a941b3a42418
+  - f76ad43d-3267-4a9b-89ec-0f90c5740c97
+  - assistant-msg-01a28db0-3708-7431-990a-131da68c347d
+  - a1034a58-a775-4990-96d3-4b1e37ca9c06
+  - 268a6049-f2b4-4019-b899-cbf3ba146e4c
+  - 3243a23c-dc78-45f2-bb9a-8b53b9649625
+  - 3dae69f2-1536-4b0e-87fa-8f78ec6caa3b
+  - 0d4bfc3d-71d4-4353-9ac2-4c12c2d671a9
+  - 7c339e30-9953-4394-b2f1-7947f0cfdd65
+  - 2848011c-a390-465d-b629-f2ed6bfd02ab
+  - 7fe2fb3d-8ddb-4c52-abb9-57d7683ba032
+  - 9f3d299a-c511-4577-bc32-1f5c7c8204c7
+  - e201938d-a58b-4f69-ac1d-a6ee4d432ae1
+  - 67fd7187-ebec-48c6-acff-956a2f818cfd
+  - 98f9058b-7204-4432-a16b-264a06e3e9c9
+  - d21ad6bc-efb8-4f6c-bc86-47bcb4c1e74f
+  - ffa83a68-7bf3-4d58-9206-4fd62283fda1
+  - 07dff37a-ceed-49c4-bd30-0f5421ed6a17
+  - 3a3f8f30-03d9-4328-834d-07ae99156b3f
+  - assistant-msg-c86dd794-5b5b-421c-b4c9-f9a32d969098
+  - assistant-msg-6c433475-f28d-df84-24f1-e90334a337ae
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the 14 day window no delivered drama episode is corrected by the user for a changed face or outfit, narration voice not matching the narrator or the earlier part, quiet or hissing audio, two actions merged into one shot, tempo too fast or too slow against the accepted part, a covered in-scene sign, a missing expected character, a single-frame or still-image sequence delivered as multi-shot acting, an expression contradicting the script, indistinguishable dialogue voices, or a closed mouth while speaking, no delivered cover carries karaoke text or an empty padded band, no code-fixable layout defect ships only disclosed, and no refused generation is reported as permanent, and no cover is dropped or cancelled from being unused before its purpose and upload tap are explained and the user chooses to drop it, no uploaded episode is corrected for one fixed background, characters only swaying in place, a front only camera, a key object never shown large, or a wide oval
+      bird beak mouth, no approved new character look is applied to a series already running without the user explicitly saying so, and no ending or caption promises the hour of the next part, no uploaded episode is corrected for too much text in the frame, dialogue text shown before the character speaks, the character running toward the camera at scene changes, a key moment left out of frame, or a peeking character facing the camera instead of showing their back, and no end word is partly covered by the subtitle and no cover hides a main character or puts a prop over a face.
+    window_days: 14
+  needs_review: false
+  rationale: 'Part 1 of Uang Kasir yang Hilang on 2026-11-24 needed three separate post-delivery remake cycles for mechanisms the existing skill does not check: the narration voice did not match the narrator Rani and was remade as a female voice with the same clips and rebuilt captions, the audio was too quiet with a radio-like hiss so the user had to maximise phone volume, and two distinct actions (Anto arriving late and praying) were merged into one shot and had to be split. The existing video_character_consistency skill checks only frames for face, hair and outfit, and skill search found no overlapping skill covering narration voice, audio loudness or hiss, or one action per shot. Adding one pre-assembly section covering those three checks preserves all existing instructions and addresses the exact remake cycles observed. On 2026-12-17 two code-drawn drama videos shipped with covers derived from hook frames, the laptop cover carrying karaoke text and the genset cover carrying an empty
+    grey band from cropping and padding, alongside disclosed text overlaps, a cloud over the headline and a part label over the subject, and a clean cover then had to be sent separately before posting. The skill checked character, voice and shots but never the cover or layout, so it now requires rendering the cover as its own still and fixing code-fixable layout defects before delivery. On 2026-12-18 the genset Part 2 shipped too fast with its shop banner covered by a phone, the tempo fix overshot into too slow, and the narration then proved to be a default voice rather than the unrecorded Part 1 voice. The stickman example omitted the friend the user expected. The drama air episode shipped first in one wide frame, then as zooms over the same image, then as still images with characters not moving, each corrected by the user, and a refused video generation was reported as a lasting regional block that retrying could not help before a retry on the user''s word succeeded the same day. The dialogue
+    version then shipped with indistinguishable mother voices, rushed tempo and closed mouths, drawing an explicit complaint about repeated half finished versions. The skill checked single frames, narrator matching and cover layout but had no shot list, cast, motion, expression, exact voice record, measured tempo, distinct dialogue voice or mouth check, so those gates were added and the refusal rule was cross referenced at the delivery gate. On 2026-12-19 the user asked what the cover was for and said covers had never been used, and the reply immediately cancelled future covers and the cover on the episode then in production. He answered that he had only just learned its purpose and would try it, so the cover was restored. The skill checked cover layout but never explained its purpose or the upload tap, and treated an unused cover as unwanted, so it now requires that explanation and asking before any cover is dropped. On 2026-12-20 an inheritance drama part was uploaded without per upload
+    approval and the user called it monotonous, one background throughout, characters swaying in place, the discovered letter never shown as an acted sequence, and he asked for real movement and a camera that follows from the side instead of only facing front. The same day a 3D sample mouth was corrected as bird like, an approved blocky character was immediately scheduled into two running series until the user corrected the scope twice, and he asked for no next part hour in endings or captions after the upload hour had changed. The skill checked multi-shot structure and mouth movement but never background change, acted key beats, camera variety, mouth shape, style change scope or caption promises, so those gates were added. On 2026-12-21 the first blocky warung episode uploaded to all three platforms and drew a run of corrections the same evening: too much text in the frame, the whole subtitle line visible before the character spoke with words turning yellow, the character running toward
+    the camera at every scene change instead of the camera approaching, the long hand from the kitchen left out of frame, and the peeking character facing the camera instead of showing his back at the window with the camera inside the kitchen. The user then shared an example reel and approved its camera pattern in a short sample, still or slow push in camera, hard cuts between short scenes, back shots and object close-ups, without its busy text. The same day two other episodes shipped with the end word partly covered by the subtitle and covers with a prop over a head or a main character not visible, disclosed rather than fixed. The skill checked background change, acted beats and camera variety but never text load, subtitle timing against speech, camera direction, key moments inside the frame, peeking orientation, or the final seconds and cover at thumbnail size, so those gates were added.'
+  review_after: '2027-01-05T21:28:00.000000+00:00'
+  reviewed_at: '2026-12-21T21:28:00.000000+00:00'
+  run_id: sirun_skill_improvement_20261222

@@ -1,0 +1,23 @@
+name: event_bounty_live_verification
+title: Verify a bounty or event is open before you act
+description: Verify a bounty, event or competition is still open live before drafting anything or asking the user to post, follow, join or register.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - tweet:2125915691362705664
+  - ~/MEMORY.md Burnie entry 2026-11-26
+  - ~/AGENTS.md VERIFY LIVE OPEN STATUS FIRST
+  - chunk_handoff findings_markdown Burnie 2026-11-26T10:44Z to 11:34Z
+  - Superteam Earn live verification 2026-11-26 18:37 WIB
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: No draft, post, follow, join or registration request for a bounty, event or competition in the 14 day window without a prior live check in the same session recording open status, a future deadline and an active submit control, and no closed listing is treated as open.
+    window_days: 14
+  needs_review: false
+  rationale: On 2026-11-26 the assistant read fetched text for the Burnie listing, found no deadline written there and treated that absence as open. It drafted a roast tweet, Erwin posted tweet 2125915691362705664, followed @Burnieio and joined the Telegram group, and only afterwards did a live check show the listing Completed with winners announced for $125, $75 and $50 and a deadline of 2 Mar 2025. The user answered angrily that this must never happen again, and the live verification rule was recorded in MEMORY.md and AGENTS.md. Skill search found no skill requiring a live status, deadline and submit control check before drafting or requesting a phone step, and reading scheduled_watch_outcomes showed it covers unknown classification for watches, not this pre-draft gate. The same evening four Superteam Earn bounties were verified live at 18:37 WIB as Submissions Open before reporting, showing the correct mechanism. This new skill codifies that gate so fetched text absence can never again count as open.
+  review_after: 2026-12-11T09:20:49.564498+00:00
+  reviewed_at: 2026-11-27T09:20:49.564498+00:00
+  run_id: sirun_95b541d2f6a749aebcd65e8735b3e373

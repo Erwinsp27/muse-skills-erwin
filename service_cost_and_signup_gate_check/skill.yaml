@@ -1,0 +1,21 @@
+name: service_cost_and_signup_gate_check
+title: Check a service price and signup gates before you recommend it
+description: Check the price, card requirement and identity verification gate of a service on its official pages before you recommend it, so a free claim is never made on an unchecked gate.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - ~/dreams/alignment/derived/ALIGNMENT_SYNTHESIS.md
+  - ~/MEMORY.md
+  - chunk_handoff findings_markdown Long Tail deploy 2026-12-07 to 2026-12-08
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the 14 day window no service is recommended as free or as needing no card without a prior official pricing and signup gate check recorded in the same session, and every gate found after a recommendation is corrected in that session with no card entered and no service created.
+    window_days: 14
+  needs_review: false
+  rationale: Muse recommended Render as free with no card, then found a credit card identity gate at Blueprint creation. No card was entered and the error was corrected, but the recommendation itself was unchecked. No existing skill requires checking official pricing and signup gates before recommending a service. This new skill makes that check mandatory and defines the stop and correct behaviour when a gate appears after a recommendation.
+  review_after: 2026-12-22T09:18:26.676663+00:00
+  reviewed_at: 2026-12-08T09:18:26.676663+00:00
+  run_id: sirun_abeacce3ae634d6c81538aa845355db2

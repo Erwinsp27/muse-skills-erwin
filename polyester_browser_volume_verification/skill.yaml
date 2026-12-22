@@ -1,0 +1,28 @@
+name: polyester_browser_volume_verification
+title: Verify a Polyester Browser Volume Grind
+description: Verify a Polyester testnet browser volume grind from your own fill ledger and Order History and prove the daily claim and grind routine is scheduled, so a badge that is not the rolling tier volume, a phantom fill toast, a locked browser, or a missing schedule never misstates progress or stalls the routine.
+category: Finance
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - chunk_handoff findings_markdown Polyester VIP grind 2026-11-29 to 2026-11-30
+  - ~/MEMORY.md Polyester VIP 2 and VIP 3 entries 2026-11-29 to 2026-11-30
+  - e9980b2b-f690-4198-9e04-6a0e22266ee3
+  - assistant-msg-01a28c94-d092-7954-99ce-d6321606286b
+  - assistant-msg-a40fca9a-38dd-5581-0346-51161d19c22f
+  - assistant-msg-fbd3518c-3ad5-e6d0-0e44-24ae8fd39133
+  - d0170de3-d987-43b7-9c52-9a50a278ce0b
+  - assistant-msg-db605d8f-46e4-59a0-ab3f-a5f78fe9e1df
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the 14 day window every Polyester grind run reports its own fills from the fill ledger with Order History verification, no phantom toast is counted as a fill, no claim is attempted while the grind browser holds the site lock, no run passes its fill cap or equity floor, and no daily claim or grind is said to run on a later day without an active schedule verified in the same session, and tier progress is always quoted from the rolling volume that decides the tier with the remaining volume checked against the equity left before a brake is removed or a tier is called reachable.
+    window_days: 14
+  rationale: On 2026-11-29 to 2026-11-30 the fill ledger passed 100000 dollars while the badge still showed 56800 dollars, and later runs showed the same hourly badge lag. A sell toast claimed a fill with no order in Order History and the run halted with a long position until a verified sell closed it. The daily claim was blocked twice by the site lock while the grind browser ran, then succeeded on retry with an ARB quantity difference. No existing skill covers the ledger, badge lag, phantom toast check, browser lock, and cap and floor discipline together, and skill search returned only the WalletConnect reconnect skill and the live verification skill for this work. On 2026-12-19 the user himself noticed Polyester had stopped running. The account had been logged out since 12 Dec with the last claim on 11 Dec, no daily schedule existed so the routine only ran when triggered manually, and after the manual reconnect and grind the next day was still described as runnable from the signed in session
+    alone. The skill verified fills, badge lag, the site lock and caps, but never proved the daily routine would run again, so it now requires checking active schedules before promising a later run and reporting a logout or missing schedule the same day it is found.
+    On 2026-12-20 progress toward VIP 4 was quoted from the badge at 3.9 million of 5 million, the equity brake was removed on the user word, and only after 54 round trips had taken equity from 579 to about 506 dollars did a fresh reading show rolling 30 day volume of about 736 thousand, making the tier unreachable from the equity left. The skill treated the badge only as a lagging snapshot of the same total, so it now requires reading the rolling tier volume, computing the remainder against the burn rate, and saying so before equity is spent.
+  needs_review: false
+  review_after: '2027-01-04T21:28:00.000000+00:00'
+  reviewed_at: '2026-12-20T21:28:00.000000+00:00'
+  run_id: sirun_skill_improvement_20261221

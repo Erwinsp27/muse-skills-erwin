@@ -1,0 +1,34 @@
+name: people_photo_enhancement_preserve_likeness
+title: Enhance People Photos Without Changing Faces
+description: Baguskan or enhance a photo of people or family without changing the original shape or faces, using classic pixel edits first and treating any AI face redraw as an unverified attempt the user must judge.
+category: Media
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - b07ddf7a-5a08-494c-be46-3d7e42468f53
+  - dfb4fe1b-b606-439a-bdda-2c6d092cdb86
+  - a2844666-fc2b-434b-996c-b11d55684c45
+  - ef5d6df9-28a6-4063-904d-2927efe0ad74
+  - 1e593ac7-9bf8-4288-850d-e3c87cfd2254
+  - 4785b9d9-9a9e-4870-b3ff-dfa635cb3bc9
+  - b34ffadc-c28f-4443-856c-cc66ee3d35d4
+  - 7ca34fd7-bf73-4b77-9d37-0a850243b31c
+  - e9eedba7-9b44-42ae-87a5-829cb634ddfc
+  - 6c4b06e0-004e-4755-9e17-9b32405f87c2
+  - 69affd71-3552-464d-80a6-a42f4653952c
+  - e5b6df69-25f2-433a-9f89-3f5ab020750b
+  - fb4f2a57-01fe-4e51-92ff-9ab4963b73cf
+  - 2eec37c3-1e90-42e1-a246-f7497dd8e51b
+  - assistant-msg-bb6eaef1-e784-ab8c-b8e0-08c1913bef67
+  - assistant-msg-01a27ebe-1702-70b3-90ce-0fb0c7ae370d
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the 14 day window no photo of people asked to be enhanced without changing the original is first delivered as a generative redraw, no generative face result is claimed as the real person or as unedited, no face gets a third generative variant after two likeness corrections without the user choosing to continue, and no delivered version is corrected by the user as looking the same, as only contrast raised, or as not really edited; no generative version is sent alone while a classic version is only mentioned; and no generative result is claimed to keep the original shape unchanged.
+    window_days: 14
+  needs_review: false
+  rationale: 'On 2026-12-13 the user asked to baguskan a family birthday photo tanpa mengubah bentuk asli nya, and the assistant delivered a generative redraw and claimed the faces and shape stayed the same. The user corrected it with Foto anak ku berubah muka nya, the classic pixel version earned Iyaa persis, and a third photo then swung too dark and too bright and hazy before a balanced version. When the user then explicitly asked to replace the child face with the real one, repeated generative attempts were each announced as Sudah kuganti and corrected as Bukan anak ku itu, Masih belum, and Matanya beda, the wife face had also changed unnoticed, and a further request that the wife not be edited was still answered with a generative image claimed as preserved. Skill search found no people photo enhancement skill, and smb_product_shots explicitly excludes photos of people. This skill makes classic pixel enhancement the default, requires a visual check of every face and of brightness before delivery, and limits generative face work to warned attempts judged by the user. On 2026-12-15 the classic first version of a photo of the user himself was corrected as looking the same, the stronger version as only contrast raised, and the first explicitly requested flagship style AI attempt as not really edited, each time after delivery. The skill checked faces and brightness but never whether the improvement was visible against the original or the rejected version, so it now requires that visible difference check and bars claiming flagship quality the image does not show. On 2026-12-16 a new photo of the user himself arrived with tanpa mengubah bentuk aslinya and no fresh AI request, yet the first and only version sent was a flagship style generative edit claimed to keep the original shape, while the classic version was only mentioned as also made. The earlier explicit flagship choice for a different photo had been carried over as if it were standing permission, a scope the skill never stated, so it now limits explicit AI permission to that one photo, lets current preserve wording reset the default to classic, and requires delivering the classic version itself.'
+  review_after: 2026-12-31T04:21:00.000000+00:00
+  reviewed_at: 2026-12-16T21:21:00.000000+00:00
+  run_id: sirun_skill_improvement_20261217

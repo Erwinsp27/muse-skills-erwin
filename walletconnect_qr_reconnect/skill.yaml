@@ -1,0 +1,31 @@
+name: walletconnect_qr_reconnect
+title: Reconnect a WalletConnect Session by QR Scan
+description: Reconnect an expired WalletConnect session from a phone by scanning a fresh QR code inside the wallet app, so a daily task can resume without a failed tap.
+category: Finance
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-7b4e9500
+  - assistant-msg-1000569e
+  - a25eea7c
+  - f6c8bb82
+  - f3608f7d
+  - assistant-msg-07ee8b22
+  - assistant-msg-f6ed31fd
+  - 8f24f8ae
+  - e9980b2b-f690-4198-9e04-6a0e22266ee3
+  - assistant-msg-759a3f12-0293-44d3-8aee-ded891049c57
+  - 4ba40ae9-3251-4371-9f4d-c885d191be95
+  - a0690638-be7b-4af8-bba6-2279ec407fc0
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: No WalletConnect episode in the 14 day window promises a text pairing link before it is read, disconnects a live session to chase extraction, starts extraction before checking a pending maintenance or claim deadline, tells the user to approve a wallet prompt before they confirm it is on their phone, or promises a QR image in a message that does not carry it, and every unreadable-link episode hands the direct phone-browser route in the same message and stops after the first failed extraction attempt.
+    window_days: 14
+  needs_review: false
+  rationale: 'The 2026-11-20 version added a stop rule after an unreadable link, but Polyester episodes on 2026-11-27 and 2026-11-28 repeated the failure in a form that rule does not cover: a text link was promised before it proved QR-only and the claim was lost to maintenance, and extraction was again attempted on 2026-11-28. The current skill has no pre-promise rule, no deadline-first check, and no no-disconnect rule. This update adds those three narrow checks to the existing pre-send section and preserves all other instructions. Other surfaces checked showed healthy operation covered by existing skills: live verification corrected the Anna deadline, contract gates preceded SYMPHONY, blocked sources were reported as unknown under scheduled_watch_outcomes, and the expired SYMPHONY preview was correctly not executed. On 2026-12-19 a Polyester reconnect first showed only a waiting spinner with no QR code, and the user was told to approve a prompt in the wallet app before confirming any prompt
+    was on his phone. He then had to ask for the QR code, was promised the image in a message that did not carry it, and reported that no QR code had arrived, before a continued attempt reached the QR dialog and the scan succeeded. The skill checked the QR before sending and stopped after failed extraction, but it never covered a spinner with no QR, an unconfirmed phone prompt, or sending the image itself, so those gates were added.'
+  review_after: '2027-01-02T21:28:00.000000+00:00'
+  reviewed_at: '2026-12-19T21:28:00.000000+00:00'
+  run_id: sirun_skill_improvement_20261220

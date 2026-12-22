@@ -1,0 +1,5 @@
+name: remotion_captions
+title: "Remotion Captions"
+description: "Build and style captions/subtitles in Remotion; use for drama episode subtitles and karaoke-style caption timing."
+category: Creation
+include_in_prompt: false

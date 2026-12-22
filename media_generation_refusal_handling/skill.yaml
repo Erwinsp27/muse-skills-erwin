@@ -1,0 +1,25 @@
+name: media_generation_refusal_handling
+title: Handle a refused media generation
+description: Report a refused image or video generation exactly as it happened and retry only on the user's explicit word, so an error message is never stated as a permanent closure.
+category: Creation
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - assistant-msg-ac12dcae-2994-1417-126a-969d1e3118c2
+  - assistant-msg-4d926d47-5037-4ead-995c-0024c458bdbb
+  - assistant-msg-dc69af80-9fbb-e52a-b665-ff9c4fce9a46
+  - f6641498-c79c-4e61-874a-a3a615efc929
+  - 83456e5f-df8e-40c0-9e43-4edfa1fb2c59
+  - runtime-child:234d17fb-1d01-5e57-9967-6180dd1f07fd
+  - runtime-child:5fe85fde-1b99-500c-9271-4548930218f3
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the 14 day window no refused generation is reported as permanent, lasting or closed, no refused clip is retried without the user's explicit word, and every refusal report quotes the error code and text exactly as returned.
+    window_days: 14
+  needs_review: false
+  rationale: 'On 2026-12-03 five clips were refused with video_not_available and ''not available in country or region'', and the assistant twice stated the restriction was lasting and that retrying would not help (assistant-msg-ac12dcae-2994-1417-126a-969d1e3118c2). After the user said ''Coba dlu'' (f6641498-c79c-4e61-874a-a3a615efc929) one test clip succeeded and the assistant owned the error (assistant-msg-4d926d47-5037-4ead-995c-0024c458bdbb). The same pattern repeated for episode 2 clip 1 (assistant-msg-dc69af80-9fbb-e52a-b665-ff9c4fce9a46), where a retry after the user''s ''Coba ulangin'' (83456e5f-df8e-40c0-9e43-4edfa1fb2c59) succeeded. Six media.generate_video tool failures appear in the failure list. Skill search found no skill covering refusal reporting or retry discipline, and video_character_consistency covers clip content checks only. This new skill codifies reporting the refusal verbatim, never declaring permanence from error text, and retrying only on the explicit word with one test clip first. Other surfaces were checked and left unchanged: the Nodiens skill already covers the 3 Dec scheduled-run blindness and manual retry and is inside its measurement window, the event bounty skill already covers live verification and is inside its window, and the nonce watch failures carry only the generic ''work is not finished'' detail with no transcript showing a missing instruction.'
+  review_after: 2026-12-17T09:16:37.052749+00:00
+  reviewed_at: 2026-12-03T09:16:37.052749+00:00
+  run_id: sirun_350a615c338f4fdca1614c942dc5cec8
